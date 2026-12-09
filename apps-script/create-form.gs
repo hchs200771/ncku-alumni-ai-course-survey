@@ -81,15 +81,16 @@ function createSurveyForm() {
   const response = form.createResponse();
   QUESTIONS.forEach((q) => {
     const { item } = items[q.key];
+    // item 已經是 TextItem、ScaleItem 等具體型別，直接呼叫 createResponse
     let sample;
     switch (q.type) {
-      case 'text': sample = item.asTextItem().createResponse('x'); break;
-      case 'paragraph': sample = item.asParagraphTextItem().createResponse('x'); break;
-      case 'choice': sample = item.asMultipleChoiceItem().createResponse(q.options[0]); break;
-      case 'checkbox': sample = item.asCheckboxItem().createResponse([q.options[0]]); break;
-      default: sample = item.asScaleItem().createResponse(q.type === 'nps' ? 0 : 1);
+      case 'text':
+      case 'paragraph': sample = 'x'; break;
+      case 'choice': sample = q.options[0]; break;
+      case 'checkbox': sample = [q.options[0]]; break;
+      default: sample = q.type === 'nps' ? 0 : 1;
     }
-    response.withItemResponse(sample);
+    response.withItemResponse(item.createResponse(sample));
   });
   const prefilled = response.toPrefilledUrl();
   const entryIds = prefilled.match(/entry\.\d+/g);
