@@ -2,7 +2,7 @@
 
 「成大校友 AI 實戰第一堂課：打造你的專屬 AI 助理」的課後問卷前端。頁面放在 GitHub Pages，答案直接送進 Google 表單，回覆可以連到 Google 試算表檢視。
 
-線上版：<https://hchs200771.github.io/ncku-alumni-ai-course-survey/>
+線上版：<https://maxdoit.com/ncku-alumni-ai-course-survey/>
 
 純 HTML、CSS、vanilla JS，沒有建置步驟。
 
