@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NCKU Alumni AI 實戰課・課後問卷</title>
+  <meta name="description" content="成大校友 AI 實戰第一堂課：打造你的專屬 AI 助理｜課後回饋問卷">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow">NCKU Alumni · AI 實戰第一堂課</p>
+      <h1>課後問卷</h1>
+      <p class="lead">謝謝學長姊來上課！花 2 分鐘留下回饋，幫助我們把下一堂課做得更好。</p>
+      <p class="note"><span class="req">*</span> 為必填</p>
+    </header>
+
+    <div id="preview-banner" class="banner" hidden>
+      預覽模式：尚未設定 Google 表單，送出的資料只會印在瀏覽器 console。
+    </div>
+
+    <form id="survey" novalidate></form>
+
+    <section id="thanks" class="thanks" hidden tabindex="-1">
+      <h2>收到了，謝謝！</h2>
+      <p>你的回饋已送出。期待下次課堂再見。</p>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
