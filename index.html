@@ -2,34 +2,72 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>NCKU Alumni AI 實戰課・課後問卷</title>
   <meta name="description" content="成大校友 AI 實戰第一堂課：打造你的專屬 AI 助理｜課後回饋問卷">
-  <link rel="stylesheet" href="style.css?v=20261219">
+  <link rel="stylesheet" href="style.css?v=20261219c">
 </head>
 <body>
-  <main class="wrap">
-    <header class="hero">
-      <p class="eyebrow">NCKU Alumni · AI 實戰第一堂課</p>
-      <h1>課後問卷</h1>
-      <p class="lead">謝謝學長姊來上課！花 2 分鐘留下回饋，幫助我們把下一堂課做得更好。</p>
-      <p class="note"><span class="req">*</span> 為必填</p>
-    </header>
+  <div class="bg" aria-hidden="true">
+    <span class="blob b-yellow"></span>
+    <span class="blob b-mint"></span>
+    <span class="blob b-red"></span>
+  </div>
 
+  <div class="app">
     <div id="preview-banner" class="banner" hidden>
       預覽模式：尚未設定 Google 表單，送出的資料只會印在瀏覽器 console。
     </div>
 
-    <form id="survey" novalidate></form>
+    <header id="topbar" class="topbar" hidden>
+      <div class="topbar-inner">
+        <div class="meta">
+          <span id="section-name" class="section-name"></span>
+          <span id="count" class="count"></span>
+        </div>
+        <div id="progress" class="progress" role="progressbar" aria-label="問卷進度" aria-valuemin="0" aria-valuemax="16" aria-valuenow="1" aria-valuetext="1 / 16">
+          <div id="bar" class="bar"></div>
+        </div>
+      </div>
+    </header>
 
-    <section id="thanks" class="thanks" hidden tabindex="-1">
-      <h2>收到了，謝謝！</h2>
-      <p>你的回饋已送出。期待下次課堂再見。</p>
-    </section>
-  </main>
+    <main class="stage">
+      <section id="welcome" class="page">
+        <div id="art-welcome" class="art" aria-hidden="true"></div>
+        <div class="card welcome-card">
+          <p class="eyebrow">NCKU Alumni · AI 實戰第一堂課</p>
+          <h1 id="welcome-title" tabindex="-1">課後問卷</h1>
+          <p class="lead">謝謝學長姊來上課！花 2 分鐘留下回饋，幫助我們把下一堂課做得更好。</p>
+          <p class="note"><span class="req">*</span> 為必填</p>
+          <button type="button" id="start" class="btn btn-primary btn-start">開始填寫</button>
+        </div>
+      </section>
 
-  <script src="config.js?v=20261219"></script>
-  <script src="questions.js?v=20261219"></script>
-  <script src="app.js?v=20261219"></script>
+      <form id="survey" novalidate>
+        <div id="qpage" hidden></div>
+      </form>
+
+      <section id="thanks" class="page" hidden>
+        <div id="art-thanks" class="art" aria-hidden="true"></div>
+        <div class="card thanks-card">
+          <h2 id="thanks-title" tabindex="-1">收到了，謝謝！</h2>
+          <p class="lead">你的回饋已送出。期待下次課堂再見。</p>
+        </div>
+      </section>
+    </main>
+
+    <nav id="nav" class="nav" aria-label="題目切換" hidden>
+      <p id="status" class="status" role="alert"></p>
+      <div class="nav-inner">
+        <button type="button" id="prev" class="btn btn-ghost">上一題</button>
+        <button type="button" id="next" class="btn btn-primary">下一題</button>
+      </div>
+    </nav>
+  </div>
+
+  <script src="config.js?v=20261219c"></script>
+  <script src="questions.js?v=20261219c"></script>
+  <script src="illustrations.js?v=20261219c"></script>
+  <script src="app.js?v=20261219c"></script>
 </body>
 </html>

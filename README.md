@@ -10,12 +10,17 @@
 
 頁面用 `fetch`（`mode: 'no-cors'`）把答案 POST 到 Google 表單的 `formResponse` 端點，欄位名稱是每一題的 `entry.XXXX`。Google 不回 CORS 標頭，所以前端讀不到回應內容，只要請求送出就顯示感謝頁。
 
-| 檔案                         | 用途                                         |
-| ---------------------------- | -------------------------------------------- |
-| `questions.js`               | 題目定義（前端畫面用）                       |
-| `config.js`                  | Google 表單的送出網址與每題的 entry ID       |
-| `app.js`                     | 畫出題目、驗證必填、送出                     |
-| `apps-script/create-form.gs` | 一鍵建立對應的 Google 表單並印出 entry ID    |
+| 檔案                         | 用途                                                         |
+| ---------------------------- | ------------------------------------------------------------ |
+| `index.html`                 | 頁面骨架，所有資源以 `?v=` 版本號載入                        |
+| `style.css`                  | 樣式、動畫（支援 `prefers-reduced-motion`）                  |
+| `questions.js`               | 題目定義（前端畫面用），`other` 為「其他」選項           |
+| `illustrations.js`           | 插圖，`window.SURVEY_ART[welcome / 題目 key / thanks]` SVG 字串 |
+| `config.js`                  | Google 表單的送出網址與每題的 entry ID                       |
+| `app.js`                     | 一頁一題流程、進度、驗證必填、暫存（sessionStorage）、送出   |
+| `apps-script/create-form.gs` | 一鍵建立對應的 Google 表單並印出 entry ID                    |
+
+問卷流程是開場、16 題、感謝頁，一頁一題。單選與量表點選後 350ms 自動下一題，鍵盤操作不會自動前進；最後一題一律按「送出問卷」才送出。填到一半重整會從 sessionStorage 恢復，送出成功後清除。
 
 `config.js` 的 `formActionUrl` 空白時是預覽模式：送出只在瀏覽器 console 印出資料，不會寫入任何地方。
 
@@ -30,6 +35,10 @@
 ## 修改題目
 
 `questions.js` 和 `apps-script/create-form.gs` 的題目要同步：key、順序、選項文字都要一字不差，否則 Google 表單會拒收該題答案。改完題目要重新建立表單（或在表單手動改），再更新 `config.js` 的 entry ID。
+
+每個題目 key 在 `illustrations.js` 要有對應的 `SURVEY_ART[key]` 插圖（沒有就不顯示插圖）。單選題要用 Google 表單內建的「其他」時，在題目加 `other: '選項文字'`，選了會出現填寫欄。
+
+改版後要把 `index.html` 內所有資源（`style.css`、`config.js`、`questions.js`、`illustrations.js`、`app.js`）的 `?v=` 一起換成新版本號（目前 `20261219c`），避免 CDN 快取舊檔。
 
 ## 本機預覽
 
