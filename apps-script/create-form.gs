@@ -34,6 +34,10 @@ const QUESTIONS = [
   },
   { key: 'best', type: 'paragraph', title: '這堂課你最有收穫的部分是？', required: false },
   { key: 'improve', type: 'paragraph', title: '有哪些地方可以改進？或下次想學什麼主題？', required: false },
+  {
+    key: 'advanced', type: 'checkbox', title: '如果開進階課，你最想做哪一種作品？', required: false,
+    options: ['電商網站（商品、購物車、訂單、付款）', '自己的遊戲（關卡、計分、排行榜）', '投資工具（抓資料、畫圖表、選股篩選）', '暫時沒有興趣'],
+  },
   { key: 'nps', type: 'nps', title: '你有多大可能把這堂課推薦給其他學長姊或學弟妹？', required: true },
   { key: 'testimonial', type: 'paragraph', title: '課程心得（一兩句話也很好）', required: false },
   {

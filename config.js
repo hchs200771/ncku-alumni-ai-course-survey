@@ -13,6 +13,7 @@ window.SURVEY_CONFIG = {
     confidence: 'entry.1029179146',
     best: 'entry.420994380',
     improve: 'entry.262835381',
+    advanced: 'entry.893748299',
     nps: 'entry.299144110',
     testimonial: 'entry.1701086842',
     consent: 'entry.907104212',
