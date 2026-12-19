@@ -40,7 +40,7 @@ window.SURVEY_QUESTIONS = [
   },
   {
     key: 'intent', type: 'choice', required: true,
-    title: '如果進階課是 2 週、共 10 小時（2 個週六各 4 小時直播實作＋2 小時 office hour），含回放和群組陪跑，入門課學員價 NT$9,800，你的意願是？',
+    title: '如果進階課是 2 週、共 11 小時（2 個週六各 5 小時直播實作＋1 小時 office hour），含回放和群組陪跑，入門課學員價 NT$9,800，你的意願是？',
     options: ['會報名，開班請通知我', '有興趣，想先看完整大綱和日期', '有興趣，但價格偏高', '有興趣，但週六時間不合', '目前沒興趣'],
   },
   { key: 'idea', type: 'text', title: '你想做的題目一句話', help: '例如：賣手工皂的商店網站／給小孩玩的數學遊戲／每天自動更新的選股清單', required: false },
